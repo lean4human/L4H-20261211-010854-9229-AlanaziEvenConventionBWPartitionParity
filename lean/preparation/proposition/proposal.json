@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, consider integer partitions of $n$ that exclude the part $1$.",
+      "id": "non-unitary-partitions",
+      "lean_fragment": "let family (lowerParity : ℕ) (partition : Nat.Partition n) : Prop :=\n      (1 ∉ partition.parts)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each partition has a lower block of one parity and an upper block of the opposite parity. Every lower part is strictly smaller than every upper part.",
+      "id": "parity-and-order",
+      "lean_fragment": "∀ lower ∈ partition.parts, ∀ upper ∈ partition.parts,\n        lower % 2 = lowerParity → upper % 2 = 1 - lowerParity → lower < upper",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lower parts are pairwise distinct, and upper parts may repeat.",
+      "id": "lower-distinct-upper-unrestricted",
+      "lean_fragment": "(partition.parts.filter (fun part => part % 2 = lowerParity)).Nodup ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under the Ballantine–Welch convention, either block may be empty, subject to the stated restrictions on the parts present.",
+      "id": "ballantine-welch",
+      "lean_fragment": "let family (lowerParity : ℕ) (partition : Nat.Partition n) : Prop :=\n      (1 ∉ partition.parts) ∧\n      (partition.parts.filter (fun part => part % 2 = lowerParity)).Nodup ∧\n      ∀ lower ∈ partition.parts, ∀ upper ∈ partition.parts,\n        lower % 2 = lowerParity → upper % 2 = 1 - lowerParity → lower < upper",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every even integer $n>6$,",
+      "id": "weight-range",
+      "lean_fragment": "∀ n : ℕ, Even n → 6 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $q_{od}^{eu}(n)$ count these partitions with odd lower parts and even upper parts, and let $q_{ed}^{ou}(n)$ count them with even lower parts and odd upper parts. The conjecture asserts that for every even integer $n>6$,\n$$q_{od}^{eu}(n)>q_{ed}^{ou}(n).$$",
+      "id": "cardinality-comparison",
+      "lean_fragment": "Nat.card {partition : Nat.Partition n // family 0 partition} <\n      Nat.card {partition : Nat.Partition n // family 1 partition}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-851ec36b0485b501a3d6781aaf5e8acec96073dd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the entire even-weight conjecture as a strict comparison of finite natural-partition counts. It keeps lower parts distinct, upper parts unrestricted, forbids ones and allows the pure-parity cases permitted by the Ballantine–Welch convention.",
+      "credit": "Abdulaziz M. Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta and Manjil P. Saikia posed this conjecture in their first arXiv version dated 28 November 2026, page eighteen, equation ten point one. The authors prove the odd-weight Ballantine–Welch comparison in Theorem 1.12, and report finite numerical evidence for the even-weight conjecture through four hundred. Their Remark 10.2 provides an auxiliary lower bound. The Trureturing declaration AlanaziOdd published establishes the separate odd-weight Convention A clause.",
+      "motivation": "The first arXiv version establishes a parity bias at odd weights when the two parity blocks may be empty. The first clause of Conjecture 10.1 asks whether the odd-lower family is strictly larger at every even weight starting at eight.",
+      "statement": "For a positive integer $n$, consider integer partitions of $n$ that exclude the part $1$. Each partition has a lower block of one parity and an upper block of the opposite parity. Every lower part is strictly smaller than every upper part. The lower parts are pairwise distinct, and upper parts may repeat. Under the Ballantine–Welch convention, either block may be empty, subject to the stated restrictions on the parts present.\n\nLet $q_{od}^{eu}(n)$ count these partitions with odd lower parts and even upper parts, and let $q_{ed}^{ou}(n)$ count them with even lower parts and odd upper parts. The conjecture asserts that for every even integer $n>6$,\n$$q_{od}^{eu}(n)>q_{ed}^{ou}(n).$$",
+      "title": "Alanazi et al. Conjecture 10.1 for even weights in the Ballantine–Welch convention"
+    },
+    "zh": {
+      "contribution": "冻结命题使用有限自然数分拆的计数表达完整的偶数权重猜想。两类分拆均排除部件一，要求下组部件互异、上组允许重复且严格分隔，并纳入 Ballantine–Welch 约定允许的单一奇偶性分拆。",
+      "credit": "Abdulaziz M. Alanazi、Gitartha Kalita、Pankaj Jyoti Mahanta 和 Manjil P. Saikia 在 2026 年 11 月 28 日的 arXiv 第一版第十八页猜想 10.1 第一款提出该命题。原作者在定理 1.12 证明奇数权重的 Ballantine–Welch 比较，在第十节报告截至四百的数值证据，并在注 10.2 给出辅助下界。Trureturing 已登记的声明证明另一项约定 A 的奇数权重子问。",
+      "motivation": "论文第一版已经证明 Ballantine–Welch 约定下奇数权重的偏向。猜想 10.1 第一款询问从八开始的每个偶数权重，上组为偶数且下组为互异奇数的分拆数是否严格更多。",
+      "statement": "设 $n$ 为正整数。考虑 $n$ 的不含部件 $1$ 的整数分拆。下组部件同属一种奇偶性，上组部件同属另一种奇偶性。每个下组部件都严格小于每个上组部件。下组部件两两不同，上组部件可以重复。按 Ballantine–Welch 约定，任一组可以为空，实际出现的部件仍须满足所在组的限制。\n\n记 $q_{od}^{eu}(n)$ 为下组为奇数、上组为偶数的这类分拆数，记 $q_{ed}^{ou}(n)$ 为下组为偶数、上组为奇数的这类分拆数。猜想断言，对每个偶整数 $n>6$，都有\n$$q_{od}^{eu}(n)>q_{ed}^{ou}(n).$$",
+      "title": "Alanazi 等人猜想 10.1 的偶数权重情形（Ballantine–Welch 约定）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-010854-9229-AlanaziEvenConventionBWPartitionParity",
+  "review_scope": {
+    "boundary_cases": "The first included weight is eight, for which the paper gives counts six and four. At six the source reports equality. Both permitted single-parity cases are included with the multiplicity restrictions on their present parts.",
+    "correspondence": {
+      "conclusion": "Family zero counts distinct even lower and unrestricted odd upper parts. Family one counts distinct odd lower and unrestricted even upper parts. The strictly smaller cardinality of family zero is exactly the inequality in equation (10.1).",
+      "correspondence": "Each substantive source condition has a continuous excerpt from the frozen README and a continuous fragment from the frozen Lean file. The decoded English and Chinese presentation preserve the same quantifier, definitions and direction. The lower-odd count is larger in both languages.",
+      "definitions": "Pages one through three define natural integer partitions, subscript lower classes, superscript upper classes, odd and even parity, distinct and unrestricted multiplicities, Convention BW and the non-unitary exclusion of ones. The indexed Mathlib natural partition and local family predicate implement these conditions.",
+      "hypotheses": "The target quantifies natural weights that are even and greater than six. Both families exclude one, require distinct lower parts and impose strict separation across opposite parities. Either group is permitted to be empty.",
+      "reviewer": "site-review-VhoDJFQmxkFkVzvApsM7-2zD0nBphN7mJ8mh8mQ5qOU",
+      "scope": "The frozen statement is the complete even-weight Ballantine–Welch clause of Conjecture 10.1. Its support comes directly from the original authors and source text. The adjacent odd-weight Convention A clause is independently posed and has a different accepted target. The source supplies partial evidence for the present conjecture.",
+      "source_statement": "Alanazi, Kalita, Mahanta and Saikia, arXiv 2611.38934 version one, page eighteen, Conjecture 10.1 first clause and equation (10.1), asserts that the odd-lower non-unitary count is strictly greater than the even-lower count for every even weight greater than six in Convention BW."
+    },
+    "dependencies": "The target imports Mathlib and uses Nat.Partition, its parts multiset, filtering and Nodup, parity, the strict order of natural numbers and Nat.card of finite subtypes. No result of the paper or Trureturing is presupposed.",
+    "domains": "Natural-number partition weights correspond exactly to positive integral weights in the source once the strict lower bound and evenness are imposed. Mathlib partitions are multisets with positive parts summing to the index.",
+    "nonvacuity": "The weight domain contains eight and infinitely many other weights. Each of the finite partition domains can be counted, and the single part eight belongs to both families at the initial weight.",
+    "preparer": "site-publication-851ec36b0485b501a3d6781aaf5e8acec96073dd",
+    "reviewer": "site-review-VhoDJFQmxkFkVzvApsM7-2zD0nBphN7mJ8mh8mQ5qOU",
+    "source_sha256": "ace05cff4e3ac0cb18e246b4d1a98962f8c8e09b37e29d1386b2cb153a30b9b3",
+    "target_digest": "b507f3e77de4282cad436f517e021ea0f90faf05bf32e21ea536138e60d72b7f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abdulaziz M. Alanazi",
+      "Gitartha Kalita",
+      "Pankaj Jyoti Mahanta",
+      "Manjil P. Saikia"
+    ],
+    "locator": "Page 18, first clause of Conjecture 10.1, equation (10.1), in the first arXiv version. The definitions appear on pages 1 through 3.",
+    "path": "README.md",
+    "prior_credit": "Abdulaziz M. Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta, and Manjil P. Saikia posed the even-weight conjecture. They report computations through weight four hundred in Section 10 and prove the opposite strict inequality at odd weights greater than seven in Theorem 1.12.",
+    "revision": "851ec36b0485b501a3d6781aaf5e8acec96073dd",
+    "sha256": "ace05cff4e3ac0cb18e246b4d1a98962f8c8e09b37e29d1386b2cb153a30b9b3"
+  },
+  "source_digest": "ace05cff4e3ac0cb18e246b4d1a98962f8c8e09b37e29d1386b2cb153a30b9b3",
+  "sources": {
+    "README.md": {
+      "sha256": "ace05cff4e3ac0cb18e246b4d1a98962f8c8e09b37e29d1386b2cb153a30b9b3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Even n → 6 < n →\n    let family (lowerParity : ℕ) (partition : Nat.Partition n) : Prop :=\n      (1 ∉ partition.parts) ∧\n      (partition.parts.filter (fun part => part % 2 = lowerParity)).Nodup ∧\n      ∀ lower ∈ partition.parts, ∀ upper ∈ partition.parts,\n        lower % 2 = lowerParity → upper % 2 = 1 - lowerParity → lower < upper\n    Nat.card {partition : Nat.Partition n // family 0 partition} <\n      Nat.card {partition : Nat.Partition n // family 1 partition}\n",
+    "state": "preparing",
+    "target_digest": "b507f3e77de4282cad436f517e021ea0f90faf05bf32e21ea536138e60d72b7f"
+  },
+  "target_id": "proposition"
+}
