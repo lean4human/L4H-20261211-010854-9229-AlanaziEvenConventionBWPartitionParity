@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index is a natural number greater than six in the final claim. Zero parts are forbidden by the partition type and part one is excluded by the predicate.",
+      "clause": "non-unitary-partitions",
+      "conclusion": "Both counted subtypes are filtered by this same non-unitary membership condition, as required by the paper’s definition of the two q counting functions.",
+      "definitions": "The Mathlib natural partition type represents finite multisets of positive natural parts whose sum is the index. Sorting the multiset gives the nonincreasing source partition without changing multiplicities.",
+      "dependencies": "This uses Mathlib natural partitions and multiset membership together with the ordinary natural-number weight index.",
+      "hypotheses": "The explicit nonmembership test forbids every occurrence of the part one. Positivity of the parts and total weight are supplied by the indexed partition type.",
+      "nonvacuity": "For example, at weight eight the single part eight is eligible in both families. The partition domain and exclusion condition have actual members.",
+      "quantifiers": "For each weight covered by the outer universal quantifier, the family predicate is evaluated on every partition of that same weight.",
+      "scope_and_credit": "Pages one and three of the first arXiv version define partitions and non-unitary families. The four paper authors are credited for the conjecture using these definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cross-class condition is vacuous when either class is empty, as required by the Ballantine–Welch convention. Equal cross-class parts are excluded by opposite parity and strict order.",
+      "clause": "parity-and-order",
+      "conclusion": "For every pair satisfying the antecedents, the lower part is strictly less than the upper part. This enforces the separation of the subscript class below the superscript class.",
+      "definitions": "The natural-number remainder modulo two identifies the lower class, and one minus the lower parity identifies its complementary class. The final comparison instantiates these parameters only at zero and one.",
+      "dependencies": "The separation uses natural-number remainders and the natural strict order on the parts of a Mathlib partition. No additional order on the multiset representation is needed.",
+      "hypotheses": "Membership in the same partition and the two specified opposite parity tests are the antecedents. Every natural-number part has one of these two parities.",
+      "nonvacuity": "At weight eight the partition with parts three, three and two belongs to the lower-even family. The lower part two is less than each upper part three. Thus the separation is meaningful as well as allowing pure-parity cases.",
+      "quantifiers": "The two nested universal quantifiers range over all lower and upper parts of the given partition. Each cross-parity pair is subject to the strict comparison.",
+      "scope_and_credit": "The subscript and superscript parity classes follow the definitions on paper page one, with the empty class cases on page two. These are the classes used in the first clause of Conjecture 10.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty lower filter satisfies Nodup. A partition entirely in the lower class still requires distinctness, and a partition entirely in the upper class may repeat parts.",
+      "clause": "lower-distinct-upper-unrestricted",
+      "conclusion": "The filtered multiset condition implements exactly lower distinctness. There is no upper Nodup condition, allowing repeated upper parts.",
+      "definitions": "Filtering the parts by the specified lower parity retains their multiplicities. The multiset Nodup predicate says that each retained value occurs at most once.",
+      "dependencies": "The condition uses Mathlib multiset filtering and Nodup on the indexed natural-number partition parts.",
+      "hypotheses": "The selected subscript classes are od and ed, both with distinctness. The upper classes eu and ou are unrestricted except for parity, absence of one and separation.",
+      "nonvacuity": "At weight eight, repeated twos are permitted in the lower-odd family because they are upper parts. The same repeated twos fail lower distinctness in the lower-even family.",
+      "quantifiers": "Distinctness applies to every occurrence of a lower-parity part at each index and within each counted partition. It imposes no restriction on the multiplicity of upper parts.",
+      "scope_and_credit": "Page one gives d for distinct and u for unrestricted. The present families use d below and u above, as written in Conjecture 10.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive weight rules out the entirely empty partition. An empty lower block makes the filtered distinctness condition true, and empty opposite-class pairs make separation true.",
+      "clause": "ballantine-welch",
+      "conclusion": "A pure upper partition with allowed parts is counted, and a pure lower partition with allowed pairwise distinct parts is counted. This is exactly the Ballantine–Welch inclusion rule.",
+      "definitions": "Page two defines the Ballantine–Welch convention to include pure upper-class and pure lower-class partitions. The local family predicate embodies that rule by using only nonmembership, lower distinctness and cross-class ordering.",
+      "dependencies": "This membership predicate uses ordinary natural partition data. It needs no Convention A predicate or lower-class existence lemma.",
+      "hypotheses": "All conditions on present parts continue to hold for a pure-parity partition. Neither a nonempty lower block nor a nonempty upper block is required.",
+      "nonvacuity": "At weight eight the lower-odd family includes all pure even partitions as unrestricted upper parts. The source page five gives counts six and four for the two families at that weight.",
+      "quantifiers": "The membership predicate is applied to all partitions of the given weight without an existential requirement for a part in either parity class.",
+      "scope_and_credit": "The first clause of Conjecture 10.1 specifies Convention BW. The second clause uses Convention A for two subscripts that require a nonempty lower block.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weights zero through six and all odd weights fall outside the quantified assertion. Remark 10.2 reports failure at six, confirming the strict threshold.",
+      "clause": "weight-range",
+      "conclusion": "The same strict cardinality comparison must hold for each admissible weight, beginning at eight and continuing at every larger even weight.",
+      "definitions": "Even on natural numbers requires divisibility by two. The source’s positive integer weights above six are exactly the natural-number weights in this domain.",
+      "dependencies": "The domain is expressed using natural numbers, Mathlib Even and natural strict order imported by Mathlib.",
+      "hypotheses": "Both evenness and the strict inequality placing the weight above six appear as antecedents of the target. These are the only restrictions on weight.",
+      "nonvacuity": "Eight is even and greater than six. Page five explicitly gives the counts at eight, demonstrating that the quantified domain and its first case are meaningful.",
+      "quantifiers": "Every natural number satisfying evenness and the strict lower bound is universally quantified. There is no finite upper cutoff.",
+      "scope_and_credit": "Page eighteen equation (10.1), the abstract and page five all specify even weights greater than six. The distinct odd Convention A clause starts above fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At eight, page five reports lower-odd count six and lower-even count four. At six, Remark 10.2 reports zero difference, consistent with failure of strictness there.",
+      "clause": "cardinality-comparison",
+      "conclusion": "The source has lower-odd count strictly greater than lower-even count. Lean places family zero on the left of less-than and family one on the right, which gives the identical strict direction.",
+      "definitions": "Family zero selects lower-even and upper-odd parts. Family one selects lower-odd and upper-even parts. The subtype for each counts precisely the multiset partitions satisfying its predicate.",
+      "dependencies": "The comparison uses Mathlib Nat.card of predicate subtypes of Nat.Partition. It does not assume any of the paper inequalities or the upstream odd-weight theorem.",
+      "hypotheses": "The predicates impose the non-unitary, lower-distinct, upper-unrestricted, separated and Ballantine–Welch conditions at that common weight.",
+      "nonvacuity": "Each natural partition type of fixed positive weight is finite, since all parts are positive and their sum is fixed. The filtered subtypes are finite, so Nat.card expresses their actual finite counting functions.",
+      "quantifiers": "The two cardinalities refer to all qualifying partitions of the same arbitrary even weight strictly above six.",
+      "scope_and_credit": "This is the complete independently posed first clause of Conjecture 10.1 on page eighteen. The fixed AlanaziOdd published theorem covers the second clause, whose convention, parity and inequality direction differ.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "00f529dc69ab7ee0cce64ea169913485a1dcda5d4e5a5f64a8fad847fb677206",
+  "repository": "lean4human/L4H-20261211-010854-9229-AlanaziEvenConventionBWPartitionParity",
+  "reviewer_operation": "site-review-VhoDJFQmxkFkVzvApsM7-2zD0nBphN7mJ8mh8mQ5qOU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first clause of Conjecture 10.1 in the original arXiv version is a standalone universal even-weight claim. Pages one to three supply its partition definitions and the Ballantine–Welch empty-block convention, page five repeats the even conjecture alongside the proved odd theorem, and page eighteen states its exact quantifier and strict direction as equation (10.1). Every substantive condition and the complete comparison occur in the frozen README and the frozen Lean proposition and are covered by the six audited clauses. The adjacent Convention A clause has its own odd-weight quantifier and is tracked under its own existing problem number. The paper reports finite computations and a lower bound for the present conjecture, with the unlimited range still conjectural in that version. The actual publication request, saved publication response and frozen English manuscript agree, and both language presentations have successful same-version formula render checks.",
+  "source_digest": "ace05cff4e3ac0cb18e246b4d1a98962f8c8e09b37e29d1386b2cb153a30b9b3",
+  "target_id": "proposition"
+}
