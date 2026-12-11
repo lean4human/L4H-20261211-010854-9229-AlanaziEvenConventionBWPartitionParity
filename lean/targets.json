@@ -24,6 +24,30 @@
           "value": "这项猜想给出允许任一奇偶组为空时，不含部件一的分拆在偶数权重下的偏向。它要求从八起的每个偶数权重都满足严格不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The first included weight is eight, for which the paper gives counts six and four. At six the source reports equality. Both permitted single-parity cases are included with the multiplicity restrictions on their present parts.",
+        "correspondence": {
+          "conclusion": "Family zero counts distinct even lower and unrestricted odd upper parts. Family one counts distinct odd lower and unrestricted even upper parts. The strictly smaller cardinality of family zero is exactly the inequality in equation (10.1).",
+          "correspondence": "Each substantive source condition has a continuous excerpt from the frozen README and a continuous fragment from the frozen Lean file. The decoded English and Chinese presentation preserve the same quantifier, definitions and direction. The lower-odd count is larger in both languages.",
+          "definitions": "Pages one through three define natural integer partitions, subscript lower classes, superscript upper classes, odd and even parity, distinct and unrestricted multiplicities, Convention BW and the non-unitary exclusion of ones. The indexed Mathlib natural partition and local family predicate implement these conditions.",
+          "hypotheses": "The target quantifies natural weights that are even and greater than six. Both families exclude one, require distinct lower parts and impose strict separation across opposite parities. Either group is permitted to be empty.",
+          "reviewer": "site-review-VhoDJFQmxkFkVzvApsM7-2zD0nBphN7mJ8mh8mQ5qOU",
+          "scope": "The frozen statement is the complete even-weight Ballantine–Welch clause of Conjecture 10.1. Its support comes directly from the original authors and source text. The adjacent odd-weight Convention A clause is independently posed and has a different accepted target. The source supplies partial evidence for the present conjecture.",
+          "source_statement": "Alanazi, Kalita, Mahanta and Saikia, arXiv 2611.38934 version one, page eighteen, Conjecture 10.1 first clause and equation (10.1), asserts that the odd-lower non-unitary count is strictly greater than the even-lower count for every even weight greater than six in Convention BW."
+        },
+        "dependencies": "The target imports Mathlib and uses Nat.Partition, its parts multiset, filtering and Nodup, parity, the strict order of natural numbers and Nat.card of finite subtypes. No result of the paper or Trureturing is presupposed.",
+        "domains": "Natural-number partition weights correspond exactly to positive integral weights in the source once the strict lower bound and evenness are imposed. Mathlib partitions are multisets with positive parts summing to the index.",
+        "evidence": {
+          "audit_sha256": "62c103066000ed2b61a19ce195e65094721b628d36a0926abd6e7e2b0c3f1319",
+          "owner_pull_request": 1,
+          "proposal_sha256": "00f529dc69ab7ee0cce64ea169913485a1dcda5d4e5a5f64a8fad847fb677206"
+        },
+        "nonvacuity": "The weight domain contains eight and infinitely many other weights. Each of the finite partition domains can be counted, and the single part eight belongs to both families at the initial weight.",
+        "preparer": "site-publication-851ec36b0485b501a3d6781aaf5e8acec96073dd",
+        "reviewer": "site-review-VhoDJFQmxkFkVzvApsM7-2zD0nBphN7mJ8mh8mQ5qOU",
+        "source_sha256": "ace05cff4e3ac0cb18e246b4d1a98962f8c8e09b37e29d1386b2cb153a30b9b3",
+        "target_digest": "b507f3e77de4282cad436f517e021ea0f90faf05bf32e21ea536138e60d72b7f"
+      },
       "source": {
         "authors": [
           "Abdulaziz M. Alanazi",
@@ -37,7 +61,7 @@
         "revision": "851ec36b0485b501a3d6781aaf5e8acec96073dd",
         "sha256": "ace05cff4e3ac0cb18e246b4d1a98962f8c8e09b37e29d1386b2cb153a30b9b3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b507f3e77de4282cad436f517e021ea0f90faf05bf32e21ea536138e60d72b7f"
     }
   }
