@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-010854-9229-AlanaziEvenConventionBWPartitionParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, consider integer partitions of $n$ that exclude the part $1$. Each partition has a lower block of one parity and an upper block of the opposite parity. Every lower part is strictly smaller than every upper part. The lower parts are pairwise distinct, and upper parts may repeat. Under the Ballantine–Welch convention, either block may be empty, subject to the stated restrictions on the parts present.\n\nLet $q_{od}^{eu}(n)$ count these partitions with odd lower parts and even upper parts, and let $q_{ed}^{ou}(n)$ count them with even lower parts and odd upper parts. The conjecture asserts that for every even integer $n>6$,\n$$q_{od}^{eu}(n)>q_{ed}^{ou}(n).$$",
+          "title": "Alanazi et al. Conjecture 10.1 for even weights in the Ballantine–Welch convention",
+          "value": "This conjecture specifies the even-weight half of the parity bias for partitions without ones when either parity block may be empty. It gives the strict comparison at every even weight starting at eight."
+        },
+        "zh": {
+          "statement": "设 $n$ 为正整数。考虑 $n$ 的不含部件 $1$ 的整数分拆。下组部件同属一种奇偶性，上组部件同属另一种奇偶性。每个下组部件都严格小于每个上组部件。下组部件两两不同，上组部件可以重复。按 Ballantine–Welch 约定，任一组可以为空，实际出现的部件仍须满足所在组的限制。\n\n记 $q_{od}^{eu}(n)$ 为下组为奇数、上组为偶数的这类分拆数，记 $q_{ed}^{ou}(n)$ 为下组为偶数、上组为奇数的这类分拆数。猜想断言，对每个偶整数 $n>6$，都有\n$$q_{od}^{eu}(n)>q_{ed}^{ou}(n).$$",
+          "title": "Alanazi 等人猜想 10.1 的偶数权重情形（Ballantine–Welch 约定）",
+          "value": "这项猜想给出允许任一奇偶组为空时，不含部件一的分拆在偶数权重下的偏向。它要求从八起的每个偶数权重都满足严格不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abdulaziz M. Alanazi",
+          "Gitartha Kalita",
+          "Pankaj Jyoti Mahanta",
+          "Manjil P. Saikia"
+        ],
+        "locator": "Page 18, first clause of Conjecture 10.1, equation (10.1), in the first arXiv version. The definitions appear on pages 1 through 3.",
+        "path": "README.md",
+        "prior_credit": "Abdulaziz M. Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta, and Manjil P. Saikia posed the even-weight conjecture. They report computations through weight four hundred in Section 10 and prove the opposite strict inequality at odd weights greater than seven in Theorem 1.12.",
+        "revision": "851ec36b0485b501a3d6781aaf5e8acec96073dd",
+        "sha256": "ace05cff4e3ac0cb18e246b4d1a98962f8c8e09b37e29d1386b2cb153a30b9b3"
+      },
+      "state": "preparing",
+      "target_digest": "b507f3e77de4282cad436f517e021ea0f90faf05bf32e21ea536138e60d72b7f"
+    }
+  }
 }
